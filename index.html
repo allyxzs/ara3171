@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3171 · Packing Checklist by Weather &amp; Trip Length</title>
+<meta name="description" content="Generate a packing list from climate and trip length.">
+<style>:root{--bg:#0c1f2e;--a1:#38bdf8;--a2:#fb923c;--ink:#f0f9ff;--paper:#14344a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="dashboard">
+<header>
+<div class="icon" aria-hidden="true">🎒 🧳</div>
+<p class="kicker">ARA 3171 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3171"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3171", "num": 3171, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Packing Checklist by Weather & Trip Length", "pt": "Checklist de Mala por Clima e Duração", "es": "Lista de Equipaje por Clima y Duración"}, "tagline": {"en": "Generate a packing list from climate and trip length.", "pt": "Gere uma lista de mala a partir do clima e da duração.", "es": "Genera una lista de equipaje según clima y duración."}, "group": {"en": "Travel", "pt": "Viagens", "es": "Viajes"}, "tips": {"en": ["Group places by neighbourhood to save backtracking.", "Pack for the weather you will actually meet.", "Keep documents and expenses in one calm list."], "pt": ["Agrupe lugares por bairro para não andar em círculos.", "Faça a mala para o clima que você realmente vai encontrar.", "Mantenha documentos e gastos numa lista tranquila só."], "es": ["Agrupa lugares por barrio para no dar vueltas.", "Empaca para el clima que realmente encontrarás.", "Mantén documentos y gastos en una sola lista tranquila."]}, "toolTitle": {"en": "Packing checklist", "pt": "Checklist de mala", "es": "Lista de equipaje"}, "toolDesc": {"en": "Build a packing list with quantities from climate, trip length and type.", "pt": "Gera lista de mala com quantidades por clima, duração e tipo de viagem.", "es": "Genera una lista de equipaje con cantidades según clima, duración y tipo."}, "toolJs": "\nconst STR={en:{climate:\"Climate\",hot:\"Hot\",cold:\"Cold\",rainy:\"Rainy\",mixed:\"Mixed\",days:\"Days\",type:\"Trip type\",beach:\"Beach\",city:\"City\",trail:\"Trail\",work:\"Work\",gen:\"Generate list\",add:\"Add own item\",item:\"Item name\",progress:\"Packed\",clear:\"Clear checks\",shirts:\"T-shirts / tops\",under:\"Underwear\",socks:\"Pairs of socks\",pants:\"Trousers / shorts\",sleep:\"Sleepwear\",toilet:\"Toiletry kit\",docs:\"Documents & money\",charger:\"Charger & cables\",meds:\"Basic medicines\",jacket:\"Warm jacket\",layers:\"Thermal layers\",gloves:\"Gloves & hat\",raincoat:\"Raincoat / umbrella\",swim:\"Swimsuit\",sunscreen:\"Sunscreen\",towel:\"Beach towel\",shoes:\"Comfortable shoes\",boots:\"Trail boots\",backpack:\"Day backpack\",formal:\"Work outfit\",laptop:\"Laptop & charger\"},pt:{climate:\"Clima\",hot:\"Quente\",cold:\"Frio\",rainy:\"Chuvoso\",mixed:\"Misto\",days:\"Dias\",type:\"Tipo de viagem\",beach:\"Praia\",city:\"Cidade\",trail:\"Trilha\",work:\"Trabalho\",gen:\"Gerar lista\",add:\"Adicionar item próprio\",item:\"Nome do item\",progress:\"Na mala\",clear:\"Desmarcar tudo\",shirts:\"Camisetas / blusas\",under:\"Roupa íntima\",socks:\"Pares de meia\",pants:\"Calças / shorts\",sleep:\"Pijama\",toilet:\"Kit de higiene\",docs:\"Documentos e dinheiro\",charger:\"Carregador e cabos\",meds:\"Remédios básicos\",jacket:\"Casaco quente\",layers:\"Roupas térmicas\",gloves:\"Luvas e gorro\",raincoat:\"Capa de chuva / guarda-chuva\",swim:\"Roupa de banho\",sunscreen:\"Protetor solar\",towel:\"Toalha de praia\",shoes:\"Calçado confortável\",boots:\"Bota de trilha\",backpack:\"Mochila de dia\",formal:\"Roupa de trabalho\",laptop:\"Notebook e carregador\"},es:{climate:\"Clima\",hot:\"Caluroso\",cold:\"Frío\",rainy:\"Lluvioso\",mixed:\"Mixto\",days:\"Días\",type:\"Tipo de viaje\",beach:\"Playa\",city:\"Ciudad\",trail:\"Sendero\",work:\"Trabajo\",gen:\"Generar lista\",add:\"Añadir artículo propio\",item:\"Nombre del artículo\",progress:\"En la maleta\",clear:\"Desmarcar todo\",shirts:\"Camisetas / blusas\",under:\"Ropa interior\",socks:\"Pares de calcetines\",pants:\"Pantalones / shorts\",sleep:\"Pijama\",toilet:\"Kit de aseo\",docs:\"Documentos y dinero\",charger:\"Cargador y cables\",meds:\"Medicinas básicas\",jacket:\"Abrigo cálido\",layers:\"Ropa térmica\",gloves:\"Guantes y gorro\",raincoat:\"Impermeable / paraguas\",swim:\"Traje de baño\",sunscreen:\"Protector solar\",towel:\"Toalla de playa\",shoes:\"Calzado cómodo\",boots:\"Botas de sendero\",backpack:\"Mochila de día\",formal:\"Ropa de trabajo\",laptop:\"Portátil y cargador\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet st;try{st=JSON.parse(localStorage.getItem(NS+\"data\")||\"null\")}catch(e){st=null}\nif(!st||!Array.isArray(st.items))st={climate:\"mixed\",days:5,type:\"city\",items:[]};\nfunction save(){try{localStorage.setItem(NS+\"data\",JSON.stringify(st))}catch(e){}}\nfunction gen(){const d=Math.max(1,Math.min(60,st.days));const cap=(n,m)=>Math.min(n,m);let it=[[s.shirts,cap(d+1,10)],[s.under,cap(d+1,10)],[s.socks,cap(d+1,10)],[s.pants,cap(Math.ceil(d/2)+1,6)],[s.sleep,1],[s.toilet,1],[s.docs,1],[s.charger,1],[s.meds,1],[s.shoes,1]];\n if(st.climate===\"cold\"||st.climate===\"mixed\")it.push([s.jacket,1],[s.layers,cap(Math.ceil(d/2),5)]);\n if(st.climate===\"cold\")it.push([s.gloves,1]);\n if(st.climate===\"rainy\"||st.climate===\"mixed\")it.push([s.raincoat,1]);\n if(st.climate===\"hot\"||st.type===\"beach\")it.push([s.swim,2],[s.sunscreen,1]);\n if(st.type===\"beach\")it.push([s.towel,1]);\n if(st.type===\"trail\")it.push([s.boots,1],[s.backpack,1]);\n if(st.type===\"work\")it.push([s.formal,cap(d,5)],[s.laptop,1]);\n const old={};st.items.forEach(x=>old[x.name]=x.done);\n st.items=it.map(x=>({name:x[0],qty:x[1],done:!!old[x[0]]}));save();render();}\nfunction render(){const done=st.items.filter(x=>x.done).length;const pct=st.items.length?Math.round(done/st.items.length*100):0;\n let h='<div class=\"grid2\"><label>'+esc(s.climate)+'<select id=\"c\">'+[\"hot\",\"cold\",\"rainy\",\"mixed\"].map(k=>'<option value=\"'+k+'\"'+(st.climate===k?\" selected\":\"\")+'>'+esc(s[k])+'<\/option>').join(\"\")+'<\/select><\/label><label>'+esc(s.type)+'<select id=\"ty\">'+[\"beach\",\"city\",\"trail\",\"work\"].map(k=>'<option value=\"'+k+'\"'+(st.type===k?\" selected\":\"\")+'>'+esc(s[k])+'<\/option>').join(\"\")+'<\/select><\/label><label>'+esc(s.days)+'<input id=\"d\" type=\"number\" min=\"1\" max=\"60\" value=\"'+st.days+'\"><\/label><\/div>';\n h+='<div class=\"row\"><button type=\"button\" id=\"gen\">'+esc(s.gen)+'<\/button><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><\/div>';\n h+='<p><strong>'+esc(s.progress)+': '+done+\"/\"+st.items.length+\" (\"+pct+'%)<\/strong><\/p><div class=\"bar\"><span style=\"width:'+pct+'%\"><\/span><\/div><ul class=\"clean\">';\n st.items.forEach((x,i)=>{h+='<li><label><input type=\"checkbox\" data-i=\"'+i+'\"'+(x.done?\" checked\":\"\")+'> '+esc(x.name)+' <span class=\"chip\">×'+x.qty+'<\/span><\/label><\/li>'});\n h+='<\/ul><div class=\"row\"><label>'+esc(s.item)+'<input id=\"own\" type=\"text\"><\/label><button type=\"button\" id=\"add\">'+esc(s.add)+'<\/button><\/div>';\n el.innerHTML=h;\n const sync=()=>{st.climate=el.querySelector(\"#c\").value;st.type=el.querySelector(\"#ty\").value;st.days=Number(el.querySelector(\"#d\").value)||1;save()};\n el.querySelector(\"#gen\").onclick=()=>{sync();gen()};\n el.querySelector(\"#clr\").onclick=()=>{st.items.forEach(x=>x.done=false);save();render()};\n el.querySelector(\"#add\").onclick=()=>{sync();const v=el.querySelector(\"#own\").value.trim();if(v){st.items.push({name:v,qty:1,done:false});save();render()}};\n el.querySelectorAll(\"[data-i]\").forEach(c=>c.onchange=()=>{st.items[Number(c.dataset.i)].done=c.checked;save();render()});\n}\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
